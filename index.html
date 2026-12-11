@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4e6a55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>과외 비서</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="과외 비서">
+<meta name="description" content="수업 끝나고 버튼 몇 번이면 학부모 문자가 완성돼요. 가입 없이 쓰고, 기록은 내 기기에만 저장돼요.">
+<link rel="canonical" href="https://dnf200-jpg.github.io/tutor/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://dnf200-jpg.github.io/tutor/">
+<meta property="og:title" content="과외 비서 · 학부모 문자와 월간 리포트를 한 번에">
+<meta property="og:description" content="수업 끝나고 버튼 몇 번이면 학부모 문자가 완성돼요. 가입 없이 쓰고, 기록은 내 기기에만 저장돼요.">
+<meta property="og:image" content="https://dnf200-jpg.github.io/tutor/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--sage:#7f9c84;--sage-d:#4e6a55;--sage-s:#e5ede4;--ink:#2f322f;--sub:#7d817a;--line:#dcdfd7;--bg:#f7f8f5;--warn:#9a6a2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:15px;padding-bottom:76px}
+header{background:var(--sage-d);color:#fff;padding:14px 16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+header small{font-weight:400;opacity:.8;font-size:12px}
+main{max-width:640px;margin:0 auto;padding:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;padding:10px 0 12px;font-size:12px;color:var(--sub)}
+nav button b{display:block;font-size:18px;margin-bottom:2px}
+nav button.on{color:var(--sage-d);font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 10px;color:var(--sage-d)}
+label{display:block;font-size:12px;color:var(--sub);margin:10px 0 4px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{display:inline-block;border:0;border-radius:6px;padding:11px 14px;font:inherit;font-weight:700;background:var(--sage-d);color:#fff;cursor:pointer}
+.btn.ghost{background:var(--sage-s);color:var(--sage-d)}
+.btn.small{padding:7px 10px;font-size:13px}
+.btn.full{width:100%;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 11px;font-size:13px;cursor:pointer;user-select:none}
+.chip.on{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
+.out{white-space:pre-wrap;background:var(--sage-s);border-radius:6px;padding:12px;line-height:1.6;min-height:60px}
+.muted{color:var(--sub);font-size:13px}
+.st{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.st:last-child{border-bottom:0}
+.badge{background:var(--sage-s);color:var(--sage-d);border-radius:10px;padding:2px 8px;font-size:12px;font-weight:700}
+.badge.warn{background:#f3e7d6;color:var(--warn)}
+.alert{background:#f3e7d6;color:var(--warn);border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.tpl{border-bottom:1px solid var(--line);padding:10px 0;font-size:14px;line-height:1.55}
+.tpl:last-child{border-bottom:0}
+.tpl .act{margin-top:6px}
+.log{font-size:13px;border-bottom:1px solid var(--line);padding:8px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:18px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+.hide{display:none}
+/* 월간 리포트 (인쇄용) */
+#report{background:#fff}
+.rp{padding:22px;border:1px solid var(--line);border-radius:8px}
+.rp h1{font-size:20px;margin:0 0 2px}
+.rp .k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.rp .k div{background:var(--sage-s);border-radius:6px;padding:10px 4px;text-align:center;font-size:13px;white-space:nowrap}
+.rp .k b{display:block;font-size:22px;color:var(--sage-d)}
+.rp table{width:100%;border-collapse:collapse;font-size:13px}
+.rp td,.rp th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.rp th{color:var(--sage-d);font-size:12px}
+@media print{header,nav,.noprint{display:none!important}body{background:#fff;padding:0}main{max-width:none;padding:0}.rp{border:0}}
+</style>
+</head>
+<body>
+<header><span id="hdrtitle">과외 비서</span><small id="hdrsub"></small></header>
+<main>
+<div id="v-home"></div>
+<div id="v-log" class="hide"></div>
+<div id="v-tpl" class="hide"></div>
+<div id="v-report" class="hide"></div>
+<div id="v-set" class="hide"></div>
+</main>
+<nav>
+<button data-v="home" class="on"><b>⌂</b>학생</button>
+<button data-v="log"><b>✎</b>수업 기록</button>
+<button data-v="tpl"><b>☰</b>문구집</button>
+<button data-v="report"><b>▤</b>월간 리포트</button>
+<button data-v="set"><b>⚙</b>설정</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const TEMPLATES = [["첫 인사 · 수업 시작", ["안녕하세요 {호칭}, {학생} {과목} 수업을 맡게 된 {선생님}입니다. 앞으로 잘 부탁드립니다. 첫 수업 때 {학생}의 현재 실력과 공부 습관을 먼저 살펴보고, 다음 주까지 수업 계획을 정리해서 보내드리겠습니다.", "안녕하세요 {호칭}, {선생님}입니다. 오늘 첫 수업 잘 마쳤습니다. {학생}가 처음인데도 질문을 많이 해서 수업 분위기가 좋았어요. 첫 달은 {진도} 중심으로 기초를 다지려고 합니다."]], ["수업 보고 · 잘했을 때", ["{호칭}, 오늘 수업 보고드립니다. {진도}를 진행했고, {학생}가 집중력이 정말 좋았어요. 숙제는 {숙제}입니다. 다음 시간에는 오늘 내용을 응용 문제로 넓혀 보겠습니다.", "오늘 {학생}가 어려운 문제를 스스로 끝까지 풀어냈어요. 지난주보다 확실히 늘었습니다. 오늘 진도는 {진도}, 숙제는 {숙제}입니다. 집에서도 한 번 칭찬해 주세요."]], ["수업 보고 · 보완이 필요할 때", ["{호칭}, 오늘 수업 보고드립니다. {진도}를 했는데 {학생}가 아직 개념을 조금 헷갈려 해서 다음 시간에 한 번 더 짚고 넘어가려고 합니다. 숙제는 {숙제}입니다.", "오늘 {학생}가 컨디션이 조금 안 좋아 보였어요. 그래서 진도보다는 복습 위주로 했습니다. 혹시 요즘 피곤해하는 일이 있으면 알려 주세요."]], ["숙제 관련", ["{호칭}, 이번 주 숙제는 {숙제}입니다. 하루에 조금씩 나눠서 하면 30분 정도면 충분해요.", "오늘 {학생}가 숙제를 다 못 해 왔어요. 혼내기보다 왜 어려웠는지 같이 이야기해 봤습니다. 이번 주는 양을 조금 줄여서 {숙제}로 다시 냈습니다."]], ["시험 전 · 시험 후", ["{호칭}, {날짜} 시험까지 남은 수업은 {회차}회예요. 남은 기간은 범위 정리와 기출 유형 연습 위주로 진행하겠습니다.", "시험이 다가와서 {학생}가 조금 긴장한 것 같아요. 지금까지 충분히 준비했으니 컨디션 관리만 잘하면 됩니다."]], ["결석 · 보강 · 일정 변경", ["{호칭}, 제가 {날짜}에 학교 일정이 있어서 수업을 {시간}으로 옮길 수 있을까요? 어려우시면 다른 날로 보강하겠습니다. 죄송합니다.", "말씀 주신 대로 {날짜} 수업은 쉬고, 보강은 {시간}에 하겠습니다. 수업 횟수는 그대로 맞춰 드릴게요."]], ["수업료 안내", ["{호칭}, 이번 달 {회차}회 수업이 마무리되었습니다. 수업료 {금액}원은 {계좌}로 보내 주시면 됩니다. 늘 감사합니다.", "안녕하세요 {호칭}. 다음 수업이 새 {회차}회차의 시작이라 수업료 안내드립니다. {금액}원 편하실 때 보내 주세요."]], ["수업료 인상 · 조건 변경", ["{호칭}, 늘 믿고 맡겨 주셔서 감사합니다. 조심스럽게 말씀드릴 부분이 있어 연락드렸어요. 다음 달부터 수업 준비 시간이 늘어나 수업료를 {금액}원으로 조정하려고 합니다. 부담되시면 편하게 말씀 주세요.", "{학생}가 고학년이 되면서 수업 시간이 길어지고 준비 자료도 많아졌어요. 그래서 다음 학기부터 수업료를 {금액}원으로 조정하고 싶습니다. 의견 듣고 결정하겠습니다."]], ["상담 · 학습 태도", ["{호칭}, {학생}의 공부 습관에 대해 잠깐 통화 가능하실까요? 10분 정도면 충분합니다. 편한 시간 알려 주세요.", "요즘 {학생}가 휴대폰 때문에 집중이 흐트러지는 것 같아요. 수업 시간에는 휴대폰을 잠깐 맡아 두면 어떨까 해서 여쭤봅니다."]], ["월간 리포트 · 성장 기록", ["{호칭}, 이번 달 수업 리포트 보내드립니다. 총 {회차}회 수업했고, {진도}까지 진도를 나갔습니다. 가장 좋아진 점은 숙제를 꾸준히 해 온 것이에요.", "이번 달 {학생}의 가장 큰 변화는 질문이 늘었다는 거예요. 다음 달 목표는 응용 문제 정답률을 높이는 것입니다."]], ["명절 · 감사 인사", ["{호칭}, 즐거운 명절 보내세요. 늘 믿고 맡겨 주셔서 감사합니다. 명절 지나고 {날짜}부터 수업 다시 시작하겠습니다.", "새해 복 많이 받으세요. 올해도 {학생}와 함께 열심히 해 보겠습니다."]], ["수업 종료 · 마무리", ["{호칭}, 그동안 {학생}와 함께한 시간이 정말 감사했습니다. 마지막 수업 때 앞으로 혼자 공부하는 방법을 정리해 주겠습니다.", "말씀 주신 대로 이번 달까지만 수업하겠습니다. 남은 수업 동안 지금까지 배운 내용을 잘 정리해 두겠습니다."]]];
+const BRAND = {"tplNote": "상황 12가지마다 2개씩 담았어요."};  // 학원 맞춤판 설정 (build_app.py --config). 비어 있으면 기본 과외용
+const APP = BRAND.app || "과외 비서";
+const KEY = BRAND.key || "tutor-assistant-v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// 기기 시간대 기준 날짜 (toISOString만 쓰면 한국에서 오전 9시 전에는 어제 날짜가 나와요)
+const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const uid = () => Math.random().toString(36).slice(2, 9);
+let S = load();
+
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d) return d; } catch (e) {}
+  return {teacher: {name: "", subject: "", honor: "어머님", bank: ""}, students: [], lessons: [], payments: []};
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("show"); setTimeout(() => e.classList.remove("show"), 1600); }
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
+  toast("복사했어요. 카톡에 붙여 넣으세요");
+}
+
+/* ── 한국어 조사 ── */
+function hasBatchim(w) {
+  const c = String(w).trim().slice(-1).charCodeAt(0);
+  if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 > 0;
+  return /[136780lmnLMN]$/.test(String(w).trim());
+}
+const J = (w, a, b) => w + (hasBatchim(w) ? a : b);  // J(이름,"이","가")
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+/* ── 학생 계산 ── */
+const stu = id => S.students.find(s => s.id === id);
+function lessonsOf(id) { return S.lessons.filter(l => l.sid === id).sort((a, b) => a.date.localeCompare(b.date)); }
+function sinceLastPay(id) {
+  const ps = S.payments.filter(p => p.sid === id).map(p => p.date).sort();
+  const last = ps[ps.length - 1] || "0000";
+  return S.lessons.filter(l => l.sid === id && l.date >= last && !l.absent).length;
+}
+function fillVars(t, s, extra = {}) {
+  const T = S.teacher, n = s ? s.name : "[학생]";
+  const v = {"학생": n, "호칭": (s && s.honor) || T.honor || "어머님", "선생님": T.name || "[선생님]",
+    "과목": (s && s.subject) || T.subject || "[과목]", "금액": s && s.fee ? Number(s.fee).toLocaleString() : "[금액]",
+    "회차": s && s.cycle ? s.cycle : "[회차]", "계좌": T.bank || "[계좌]", "날짜": "[날짜]", "시간": "[시간]", "진도": "[진도]", "숙제": "[숙제]", ...extra};
+  return t.replace(/\{학생\}가/g, J(n, "이", "가")).replace(/\{학생\}는/g, J(n, "은", "는")).replace(/\{학생\}와/g, J(n, "과", "와"))
+          .replace(/\{(.+?)\}/g, (m, k) => v[k] ?? m);
+}
+
+/* ── 수업 보고 문자 만들기 (규칙 기반, 인터넷 연결 없이 동작) ── */
+const CHIP = {
+  "집중 좋음": ["수업 내내 집중력이 정말 좋았어요.", "오늘 집중이 아주 좋았습니다.", "처음부터 끝까지 집중해서 들었어요."],
+  "질문 많이 함": ["궁금한 걸 스스로 많이 질문했어요. 아주 좋은 신호입니다.", "질문을 적극적으로 해서 수업 분위기가 좋았어요."],
+  "숙제 완료": ["숙제도 꼼꼼하게 해 왔어요.", "지난 숙제를 성실하게 끝내 왔습니다."],
+  "숙제 미완료": ["지난 숙제는 다 못 해 와서 이유를 같이 이야기해 봤어요.", "숙제를 조금 덜 해 와서, 이번 주는 양을 조절했습니다."],
+  "실력 향상": ["지난번보다 확실히 실력이 늘었어요.", "눈에 띄게 실력이 좋아지고 있어요."],
+  "실수 많음": ["계산 실수가 조금 있어서 풀이를 한 줄씩 쓰는 연습을 했어요.", "아는 문제에서 실수가 나와서 검산 습관을 연습했습니다."],
+  "개념 헷갈림": ["아직 개념을 조금 헷갈려 해서 다음 시간에 한 번 더 짚고 넘어가겠습니다.", "개념이 완전히 잡히지 않아 다음 시간에 다시 정리하겠습니다."],
+  "피곤해 보임": ["오늘은 조금 피곤해 보여서 무리하지 않고 복습 위주로 했어요.", "컨디션이 좋지 않아 보여 가볍게 진행했습니다."],
+  "테스트 잘 봄": ["단원 테스트를 거의 다 맞혔어요!", "확인 테스트 결과가 아주 좋았습니다."],
+};
+const STRONG = ["집중 좋음", "질문 많이 함", "실력 향상", "테스트 잘 봄", "숙제 완료"];
+const WEAK = ["실수 많음", "개념 헷갈림", "피곤해 보임", "숙제 미완료"];
+(BRAND.chips || []).forEach(c => { CHIP[c.name] = c.lines; (c.good ? STRONG : WEAK).push(c.name); });
+if (BRAND.templates) TEMPLATES.unshift(...BRAND.templates);
+const TPL_N = TEMPLATES.reduce((n, c) => n + c[1].length, 0);
+function compose(s, f, polite) {
+  const T = S.teacher, h = s.honor || T.honor || "어머님";
+  const subj = s.subject || T.subject || "";
+  const who = !T.name ? "선생님" : BRAND.intro ? BRAND.intro.replace("{이름}", T.name).replace("{과목}", subj).replace(/\s+/g, " ").trim() : `${subj} 선생님 ${T.name}`.trim();
+  const L = [];
+  L.push(polite ? `안녕하세요 ${h}, ${who}입니다.` : `${h}, 오늘 ${s.name} 수업 보고드려요!`);
+  if (f.progress) L.push(polite ? `오늘은 ${J(f.progress, "을", "를")} 진행했습니다.` : `오늘은 ${J(f.progress, "을", "를")} 했어요.`);
+  const pos = f.chips.filter(c => STRONG.includes(c));
+  const neg = f.chips.filter(c => !pos.includes(c));
+  if (pos.length) L.push(`${J(s.name, "이", "가")} ` + pos.map(c => pick(CHIP[c])).join(" "));
+  const g = f.good.replace(/[.!]$/, ""), im = f.improve.replace(/[.!]$/, "");
+  if (g) L.push("특히 " + (g.endsWith("다") ? g + "는 점이" : J(g, "이", "가")) + (polite ? " 좋았습니다." : " 정말 좋았어요."));
+  if (neg.length) L.push(neg.map(c => pick(CHIP[c])).join(" "));
+  if (im) L.push((im.endsWith("다") ? im + "는 점은" : im + " 부분은") + " 다음 시간에 한 번 더 보겠습니다.");
+  if (f.homework) L.push(polite ? `숙제는 ${f.homework}입니다.` : `숙제는 ${J(f.homework, "이에요", "예요")}.`);
+  if (f.next) L.push(`다음 시간에는 ${J(f.next, "을", "를")} 할 예정입니다.`);
+  L.push(polite ? "감사합니다." : "늘 감사합니다 :)");
+  let msg = L.join(" ");
+  const n = sinceLastPay(s.id) + (f.absent ? 0 : 1);
+  if (!BRAND.hideFee && s.cycle && n >= s.cycle) msg += `\n\n(이번 수업으로 ${s.cycle}회 수업이 마무리되었습니다. 수업료 ${s.fee ? Number(s.fee).toLocaleString() + "원" : ""} 편하실 때 보내 주시면 됩니다.${S.teacher.bank ? " (" + S.teacher.bank + ")" : ""} 감사합니다.)`;
+  return msg;
+}
+
+/* ── 화면 ── */
+function view(v) {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  ["home", "log", "tpl", "report", "set"].forEach(k => $("#v-" + k).classList.toggle("hide", k !== v));
+  ({home: renderHome, log: renderLog, tpl: renderTpl, report: renderReport, set: renderSet})[v]();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => view(b.dataset.v));
+
+function renderHome() {
+  $("#hdrsub").textContent = S.teacher.name ? `${S.teacher.name} 선생님` : "";
+  const due = BRAND.hideFee ? [] : S.students.filter(s => s.cycle && sinceLastPay(s.id) >= s.cycle);
+  let h = "";
+  if (!S.teacher.name) h += `<div class="alert">처음이세요? <b>⚙ 설정</b>에서 선생님 이름${BRAND.hideFee ? "을" : "과 계좌를"} 먼저 넣어 주세요.</div>`;
+  const sinceBackup = S.lastBackup ? Math.round((new Date(today()) - new Date(S.lastBackup)) / 864e5) : null;
+  if (S.lessons.length >= 5 && (sinceBackup === null || sinceBackup > 14))
+    h += `<div class="alert">${sinceBackup === null ? "아직 백업한 적이 없어요." : `백업한 지 ${sinceBackup}일 됐어요.`} 기록은 이 기기에만 있어서, 가끔 백업 파일을 저장해 두세요. <button class="btn small" onclick="exportData();renderHome()">백업 파일 저장</button></div>`;
+  due.forEach(s => h += `<div class="alert">${esc(s.name)}: ${s.cycle}회 수업 완료 → 수업료 안내할 차례예요. <button class="btn small" onclick="payNotice('${s.id}')">안내 문자</button> <button class="btn small ghost" onclick="markPaid('${s.id}')">입금 확인</button></div>`);
+  h += `<div class="card"><h2>학생</h2>`;
+  if (!S.students.length) h += `<p class="muted">아직 학생이 없어요. 아래에서 추가하세요.</p>`;
+  S.students.forEach(s => {
+    const n = sinceLastPay(s.id);
+    h += `<div class="st"><div><b>${esc(s.name)}</b> <span class="muted">${esc([s.subject, s.day].filter(Boolean).join(" · "))}</span><br>
+      ${BRAND.hideFee ? "" : `<span class="badge ${s.cycle && n >= s.cycle ? "warn" : ""}">${n}${s.cycle ? " / " + s.cycle : ""}회</span> `}<span class="muted">총 ${lessonsOf(s.id).length}회 기록</span></div>
+      <div><button class="btn small" onclick="startLog('${s.id}')">기록</button> <button class="btn small ghost" onclick="editStu('${s.id}')">수정</button></div></div>`;
+  });
+  h += `</div><div class="card" id="stuForm"></div>`;
+  $("#v-home").innerHTML = h;
+  stuForm();
+}
+function stuForm(s) {
+  s = s || {};
+  $("#stuForm").innerHTML = `<h2>${s.id ? "학생 수정" : "학생 추가"}</h2>
+  <div class="row"><div><label>이름 (부르는 이름, 예: 민준)</label><input id="f-name" value="${esc(s.name)}"></div><div><label>과목</label><input id="f-subject" value="${esc(s.subject || S.teacher.subject)}"></div></div>
+  <div class="row"><div><label>학부모 호칭</label><select id="f-honor">${["어머님", "아버님", "학부모님"].map(x => `<option ${x === (s.honor || S.teacher.honor) ? "selected" : ""}>${x}</option>`).join("")}</select></div><div><label>수업 요일·시간</label><input id="f-day" value="${esc(s.day)}" placeholder="화·목 19시"></div></div>
+  ${BRAND.hideFee ? "" : `<div class="row"><div><label>몇 회마다 수업료?</label><input id="f-cycle" type="number" value="${esc(s.cycle || 8)}"></div><div><label>수업료 (원)</label><input id="f-fee" type="number" value="${esc(s.fee)}"></div></div>`}
+  <button class="btn full" onclick="saveStu('${s.id || ""}')">${s.id ? "저장" : "추가"}</button>
+  ${s.id ? `<button class="btn full ghost" onclick="delStu('${s.id}')">학생 삭제</button>` : ""}`;
+}
+function saveStu(id) {
+  const d = {name: $("#f-name").value.trim(), subject: $("#f-subject").value.trim(), honor: $("#f-honor").value, day: $("#f-day").value.trim(),
+             cycle: +($("#f-cycle") || {}).value || 0, fee: +($("#f-fee") || {}).value || 0};
+  if (!d.name) return toast("이름을 넣어 주세요");
+  if (id) Object.assign(stu(id), d); else S.students.push({id: uid(), ...d});
+  save(); renderHome(); toast("저장했어요");
+}
+function editStu(id) { stuForm(stu(id)); $("#stuForm").scrollIntoView({behavior: "smooth"}); }
+function delStu(id) {
+  if (!confirm("이 학생과 수업 기록을 모두 지울까요? 되돌릴 수 없어요.")) return;
+  S.students = S.students.filter(s => s.id !== id); S.lessons = S.lessons.filter(l => l.sid !== id); S.payments = S.payments.filter(p => p.sid !== id);
+  save(); renderHome();
+}
+function payNotice(id) {
+  const s = stu(id);
+  copy(fillVars(`{호칭}, 이번 {회차}회 수업이 마무리되었습니다. 수업료 {금액}원은 {계좌}로 보내 주시면 됩니다. 늘 감사합니다.`, s));
+}
+function markPaid(id) { S.payments.push({sid: id, date: today() + "T"}); save(); renderHome(); toast("입금 확인! 횟수를 새로 세요"); }
+
+let curSid = null, chips = new Set();
+function startLog(id) { curSid = id; view("log"); }
+function renderLog() {
+  if (!S.students.length) { $("#v-log").innerHTML = `<div class="card muted">먼저 학생을 추가해 주세요.</div>`; return; }
+  curSid = curSid && stu(curSid) ? curSid : S.students[0].id;
+  chips = new Set();
+  const last = lessonsOf(curSid).slice(-1)[0];
+  $("#v-log").innerHTML = `<div class="card"><h2>오늘 수업 기록</h2>
+  <div class="row"><div><label>학생</label><select id="l-sid">${S.students.map(s => `<option value="${s.id}" ${s.id === curSid ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>
+  <div><label>날짜</label><input id="l-date" type="date" value="${today()}"></div></div>
+  <label>진도 (예: 이차함수 그래프)</label><input id="l-progress" placeholder="${last ? "지난번: " + esc(last.progress) : ""}">
+  <label>오늘 어땠나요? (눌러서 고르기)</label><div class="chips">${Object.keys(CHIP).map(c => `<span class="chip" data-c="${c}">${c}</span>`).join("")}</div>
+  <label>잘한 점 (선택)</label><input id="l-good" placeholder="어려운 문제를 끝까지 풀었다">
+  <label>보완할 점 (선택)</label><input id="l-improve" placeholder="부호 실수">
+  <label>숙제</label><input id="l-homework" placeholder="쎈 B단계 12~15쪽">
+  <label>다음 시간 계획 (선택)</label><input id="l-next" placeholder="응용 문제">
+  <label><input type="checkbox" id="l-absent" style="width:auto"> 결석 (횟수에 안 셈)</label>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="genMsg(false)">친근하게</button><button class="btn" onclick="genMsg(true)">정중하게</button></div>
+  <label>학부모 문자 (고쳐서 써도 돼요)</label><textarea id="l-msg" style="min-height:150px" placeholder="위에서 '정중하게'를 누르면 문자가 만들어져요"></textarea>
+  <div class="row"><button class="btn" onclick="copy($('#l-msg').value)">복사</button><button class="btn ghost" onclick="saveLesson()">기록 저장</button></div>
+  </div><div class="card"><h2>최근 기록</h2>${lessonsOf(curSid).slice(-5).reverse().map(l => `<div class="log"><b>${l.date}</b> ${l.absent ? "<span class='badge warn'>결석</span>" : ""} ${esc(l.progress)} <span class="muted">${esc([...(l.chips || [])].join(", "))}</span><br><span class="muted">숙제: ${esc(l.homework)}</span> <button class="btn small ghost" onclick="delLesson('${l.id}')">삭제</button></div>`).join("") || "<p class='muted'>아직 없어요</p>"}</div>`;
+  $("#l-sid").onchange = e => { curSid = e.target.value; renderLog(); };
+  document.querySelectorAll(".chip").forEach(c => c.onclick = () => { c.classList.toggle("on"); c.classList.contains("on") ? chips.add(c.dataset.c) : chips.delete(c.dataset.c); });
+}
+function form() {
+  return {sid: curSid, date: $("#l-date").value || today(), progress: $("#l-progress").value.trim(), good: $("#l-good").value.trim(), improve: $("#l-improve").value.trim(),
+          homework: $("#l-homework").value.trim(), next: $("#l-next").value.trim(), chips: [...chips], absent: $("#l-absent").checked};
+}
+function genMsg(polite) { $("#l-msg").value = compose(stu(curSid), form(), polite); }
+function saveLesson() {
+  const f = form();
+  if (!f.progress && !f.absent) return toast("진도를 적어 주세요");
+  S.lessons.push({id: uid(), ...f, msg: $("#l-msg").value}); save(); toast("저장했어요"); renderLog();
+}
+function delLesson(id) { if (confirm("이 기록을 지울까요?")) { S.lessons = S.lessons.filter(l => l.id !== id); save(); renderLog(); } }
+
+function renderTpl() {
+  const opts = `<option value="">학생 고르기 (이름 자동 넣기)</option>` + S.students.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  $("#v-tpl").innerHTML = `<div class="card"><h2>학부모 문자 문구집 (${TPL_N}개)</h2>
+  ${BRAND.tplNote ? `<p class="muted" style="margin:-2px 0 10px">${esc(BRAND.tplNote)}${BRAND.tplUrl ? ` <a href="${esc(BRAND.tplUrl)}" target="_blank" rel="noopener" style="color:var(--sage-d)">120개 전체 보기</a>` : ""}</p>` : ""}
+  <div class="row"><select id="t-sid">${opts}</select><select id="t-cat">${TEMPLATES.map((c, i) => `<option value="${i}">${i + 1}. ${c[0]}</option>`).join("")}</select></div>
+  <input id="t-q" placeholder="검색 (예: 수업료, 보강)" style="margin-top:8px"><div id="t-list" style="margin-top:6px"></div></div>`;
+  const draw = () => {
+    const s = stu($("#t-sid").value), q = $("#t-q").value.trim();
+    const items = q ? TEMPLATES.flatMap((c, i) => c[1].map((m, j) => [`${i + 1}-${j + 1}`, m])).filter(([, m]) => m.includes(q) || fillVars(m, s).includes(q))
+                    : TEMPLATES[+$("#t-cat").value][1].map((m, j) => [`${+$("#t-cat").value + 1}-${j + 1}`, m]);
+    $("#t-list").innerHTML = items.map(([k, m]) => { const t = fillVars(m, s); return `<div class="tpl"><span class="badge">${k}</span> ${esc(t)}<div class="act"><button class="btn small" data-t="${esc(t)}">복사</button></div></div>`; }).join("") || "<p class='muted'>없어요</p>";
+    document.querySelectorAll("#t-list button").forEach(b => b.onclick = () => copy(b.dataset.t));
+  };
+  ["t-sid", "t-cat"].forEach(i => $("#" + i).onchange = draw); $("#t-q").oninput = draw; draw();
+}
+
+function renderReport() {
+  if (!S.students.length) { $("#v-report").innerHTML = `<div class="card muted">먼저 학생을 추가해 주세요.</div>`; return; }
+  const m = today().slice(0, 7);
+  $("#v-report").innerHTML = `<div class="card noprint"><h2>월간 리포트</h2><div class="row"><select id="r-sid">${S.students.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select><input id="r-month" type="month" value="${m}"></div>
+  <label>다음 달 목표</label><input id="r-goal" placeholder="응용 문제 정답률 80%">
+  <label>학생에게 한마디</label><input id="r-note" placeholder="한 달 동안 정말 성실했어!">
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="window.print()">PDF로 저장 / 인쇄</button><button class="btn ghost" onclick="copy(reportText())">문자로 복사</button></div>
+  <p class="muted">아이폰: 인쇄 화면에서 두 손가락으로 벌리면 PDF로 저장돼요. 안드로이드: 인쇄 → PDF로 저장.</p></div><div id="report"></div>`;
+  ["r-sid", "r-month"].forEach(i => $("#" + i).onchange = drawReport); ["r-goal", "r-note"].forEach(i => $("#" + i).oninput = drawReport);
+  drawReport();
+}
+function reportData() {
+  const s = stu($("#r-sid").value), mo = $("#r-month").value;
+  const ls = lessonsOf(s.id).filter(l => l.date.startsWith(mo));
+  const att = ls.filter(l => !l.absent), hwDone = att.filter(l => (l.chips || []).includes("숙제 완료")).length, hwMiss = att.filter(l => (l.chips || []).includes("숙제 미완료")).length;
+  const cnt = k => att.filter(l => (l.chips || []).includes(k)).length;
+  const strengths = STRONG.map(k => [k, cnt(k)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  const weak = WEAK.map(k => [k, cnt(k)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  return {s, mo, ls, att, hwRate: hwDone + hwMiss ? Math.round(hwDone / (hwDone + hwMiss) * 100) : null, strengths, weak};
+}
+function drawReport() {
+  const r = reportData(), [y, mm] = r.mo.split("-");
+  $("#report").innerHTML = `<div class="rp"><div class="muted">${BRAND.academy ? esc(BRAND.academy) + " · " : ""}${esc(r.s.subject || S.teacher.subject || "")} 수업 · ${S.teacher.name ? esc(S.teacher.name) + " 선생님" : ""}</div>
+  <h1>${esc(r.s.name)} · ${y}년 ${+mm}월 수업 리포트</h1>
+  <div class="k"><div><b>${r.att.length}</b>수업 횟수</div><div><b>${r.hwRate === null ? "-" : r.hwRate + "%"}</b>숙제 수행</div><div><b style="font-size:16px;line-height:26px">${r.strengths[0] ? esc(r.strengths[0][0]) : "-"}</b>이번 달 강점</div></div>
+  <table><tr><th style="width:80px">날짜</th><th>진도</th><th>메모</th></tr>${r.ls.map(l => `<tr><td>${l.date.slice(5)}</td><td>${l.absent ? "결석" : esc(l.progress)}</td><td>${esc([l.good, l.improve && "보완: " + l.improve].filter(Boolean).join(" / "))}</td></tr>`).join("") || "<tr><td colspan=3 class='muted'>이 달 기록이 없어요</td></tr>"}</table>
+  <p><b>잘한 점</b> · ${r.strengths.map(x => `${esc(x[0])}(${x[1]}회)`).join(", ") || "-"}</p>
+  <p><b>보완할 점</b> · ${r.weak.map(x => `${esc(x[0])}(${x[1]}회)`).join(", ") || "-"}</p>
+  <p><b>다음 달 목표</b> · ${esc($("#r-goal").value) || "-"}</p>
+  ${$("#r-note").value ? `<p><b>${esc(r.s.name)}에게</b> · ${esc($("#r-note").value)}</p>` : ""}</div>`;
+}
+function reportText() {
+  const r = reportData(), [, mm] = r.mo.split("-"), h = r.s.honor || S.teacher.honor || "어머님";
+  return `${h}, ${+mm}월 수업 리포트 보내드립니다.\n· 수업 ${r.att.length}회${r.hwRate !== null ? `, 숙제 수행 ${r.hwRate}%` : ""}\n· 진도: ${r.att.map(l => l.progress).filter(Boolean).join(" → ") || "-"}\n· 잘한 점: ${r.strengths.map(x => x[0]).join(", ") || "-"}\n· 보완할 점: ${r.weak.map(x => x[0]).join(", ") || "-"}\n· 다음 달 목표: ${$("#r-goal").value || "-"}${$("#r-note").value ? `\n· ${r.s.name}에게: ${$("#r-note").value}` : ""}\n늘 믿고 맡겨 주셔서 감사합니다.`;
+}
+
+function renderSet() {
+  const T = S.teacher;
+  $("#v-set").innerHTML = `<div class="card"><h2>선생님 정보</h2>
+  <div class="row"><div><label>이름</label><input id="s-name" value="${esc(T.name)}"></div><div><label>기본 과목</label><input id="s-subject" value="${esc(T.subject)}"></div></div>
+  <label>기본 학부모 호칭</label><select id="s-honor">${["어머님", "아버님", "학부모님"].map(x => `<option ${x === T.honor ? "selected" : ""}>${x}</option>`).join("")}</select>
+  ${BRAND.hideFee ? "" : `<label>수업료 받을 계좌 (문자에만 들어가요)</label><input id="s-bank" value="${esc(T.bank)}" placeholder="○○은행 000-0000 홍길동">`}
+  <button class="btn full" onclick="saveSet()">저장</button></div>
+  <div class="card"><h2>백업</h2><p class="muted">모든 기록은 이 휴대폰(브라우저)에만 저장돼요. 서버로 보내지 않아요. 휴대폰을 바꾸기 전에 백업 파일을 저장하세요.</p>
+  <div class="row"><button class="btn ghost" onclick="exportData()">백업 파일 저장</button><label class="btn ghost" style="margin:0;text-align:center;color:var(--sage-d);font-size:15px">불러오기<input type="file" accept=".json" class="hide" onchange="importData(this)"></label></div></div>
+  <div class="card"><h2>사용법</h2><p class="muted">1) 학생 추가 → 2) 수업 끝나면 '기록'에서 진도·숙제 적고 칩 고르기 → 3) '정중하게' 눌러 문자 만들기 → 4) 복사해서 카톡에 붙여 넣기 → 5) 월말에 '월간 리포트'.<br>홈 화면에 추가하면 앱처럼 쓸 수 있어요 (사파리: 공유 → 홈 화면에 추가).</p></div>`;
+}
+function saveSet() { Object.assign(S.teacher, {name: $("#s-name").value.trim(), subject: $("#s-subject").value.trim(), honor: $("#s-honor").value, bank: (($("#s-bank") || {}).value || "").trim()}); save(); toast("저장했어요"); }
+function exportData() {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], {type: "application/json"}));
+  a.download = `${APP.replace(/\s+/g, "")}_백업_${today()}.json`; a.click();
+  S.lastBackup = today(); save();
+}
+function importData(inp) {
+  const f = inp.files[0]; if (!f) return;
+  f.text().then(t => { const d = JSON.parse(t); if (!d.students) throw 0; if (confirm("지금 기록을 백업 파일 내용으로 바꿀까요?")) { S = d; save(); view("home"); toast("불러왔어요"); } }).catch(() => toast("백업 파일이 아니에요"));
+}
+$("#hdrtitle").textContent = APP; document.title = APP;
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+view("home");
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

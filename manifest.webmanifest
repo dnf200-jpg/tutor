@@ -1,0 +1,24 @@
+{
+ "name": "과외 비서",
+ "short_name": "과외 비서",
+ "lang": "ko",
+ "description": "수업 한 줄 기록으로 학부모 문자와 월간 리포트를 만드는 선생님용 도구",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f8f5",
+ "theme_color": "#4e6a55",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
